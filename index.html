@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Versant Test Practice & Assessment Suite | Corporate Readiness Platform</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i data-lucide="mic"></i>
+        </div>
+        <div>
+          <div class="brand-title">VERSANT<span style="color:var(--accent-primary)">PRO</span></div>
+          <span class="brand-tag" style="letter-spacing:0.03em;">Powered by Jayeshtechii</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li>
+          <a href="#dashboard" class="nav-link active" data-view="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#versant" class="nav-link" data-view="versant">
+            <i data-lucide="volume-2"></i>
+            <span>Versant Practice</span>
+          </a>
+        </li>
+        <li>
+          <a href="#interview" class="nav-link" data-view="interview">
+            <i data-lucide="video"></i>
+            <span>AI Mock Interview</span>
+          </a>
+        </li>
+        <li>
+          <a href="#mcq" class="nav-link" data-view="mcq">
+            <i data-lucide="check-square"></i>
+            <span>MCQ Engine</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="nav-link" data-view="profile">
+            <i data-lucide="user"></i>
+            <span>My Profile</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">
+          <span style="display:flex;align-items:center;gap:0.5rem;">
+            <i data-lucide="moon" id="theme-icon"></i>
+            <span id="theme-text">Dark Mode</span>
+          </span>
+          <i data-lucide="repeat" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Sticky Header -->
+      <header class="top-header">
+        <div class="header-title-area">
+          <h2 id="page-title">Dashboard</h2>
+          <p id="page-subtitle">Track corporate assessment readiness & performance metrics</p>
+        </div>
+
+        <div class="header-controls">
+          <div class="readiness-badge" title="Calculated based on overall assessment scores">
+            <span class="readiness-indicator" id="readiness-dot"></span>
+            <span>Readiness: <strong id="header-readiness-percent">82%</strong></span>
+          </div>
+
+          <!-- Auth / User Profile Menu -->
+          <div style="position:relative;">
+            <div class="user-profile" id="user-profile-trigger">
+              <div class="avatar" id="user-avatar">AT</div>
+              <div style="display:flex;flex-direction:column;">
+                <span style="font-weight:700;font-size:0.9rem;" id="header-user-name">Alex Taylor</span>
+                <span style="font-size:0.75rem;color:var(--text-muted)" id="header-user-role">Software Engineer</span>
+              </div>
+              <i data-lucide="chevron-down" style="width:16px;height:16px;color:var(--text-muted);"></i>
+            </div>
+
+            <!-- Profile Dropdown Menu -->
+            <div class="profile-dropdown" id="profile-dropdown" style="display:none;">
+              <div class="dropdown-header">
+                <div style="font-weight:700;" id="dropdown-user-email">alex.taylor@example.com</div>
+                <span class="brand-tag" id="dropdown-user-level">Mid-Level</span>
+              </div>
+              <a href="#profile" class="dropdown-item" id="dropdown-link-profile">
+                <i data-lucide="user"></i> View Profile
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item danger" id="btn-logout">
+                <i data-lucide="log-out"></i> Log Out
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-sm" id="btn-open-login" style="display:none;">
+            <i data-lucide="log-in"></i> Sign In
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views Container -->
+      <main class="content-area">
+
+        <!-- ==========================================
+             MODULE 4: USER DASHBOARD & PROGRESS TRACKER
+             ========================================== -->
+        <section id="dashboard-view" class="view-section active">
+          <!-- Hero Banner -->
+          <div class="dashboard-hero">
+            <div class="hero-text">
+              <h1>Corporate Assessment Practice Hub</h1>
+              <p>Prepare for Versant audio tests, live technical interviews, and domain MCQs with real-time speech AI feedback.</p>
+              <div style="margin-top:1.25rem;display:flex;gap:1rem;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-lg" id="btn-start-versant-cta">
+                  <i data-lucide="play-circle"></i> Start Versant Practice
+                </button>
+                <button class="btn btn-secondary btn-lg" id="btn-start-interview-cta">
+                  <i data-lucide="video"></i> Launch AI Interview
+                </button>
+              </div>
+            </div>
+
+            <!-- Readiness Gauge -->
+            <div class="readiness-gauge-card">
+              <div class="gauge-circle">
+                <svg>
+                  <circle class="gauge-bg" cx="45" cy="45" r="38"></circle>
+                  <circle class="gauge-fill" id="dashboard-gauge-fill" cx="45" cy="45" r="38"></circle>
+                </svg>
+                <span class="gauge-value" id="dashboard-readiness-val">82%</span>
+              </div>
+              <div>
+                <h4 style="font-weight:700;font-size:1.05rem;">Overall Readiness</h4>
+                <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.2rem;" id="readiness-status-text">Strong Candidate Profile</p>
+                <span style="font-size:0.75rem;color:var(--accent-emerald);font-weight:700;margin-top:0.4rem;display:inline-block;">+4.2% this week</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Metrics Grid -->
+          <div class="grid-4" style="margin-bottom:2rem;">
+            <div class="stat-box">
+              <div class="stat-header">
+                <span>Versant Audio Avg</span>
+                <i data-lucide="mic"></i>
+              </div>
+              <div class="stat-number" id="dash-versant-avg">84 / 90</div>
+              <div class="stat-change up"><i data-lucide="arrow-up-right"></i> Fluency: Excellent</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="stat-header">
+                <span>AI Interview Avg</span>
+                <i data-lucide="video"></i>
+              </div>
+              <div class="stat-number" id="dash-interview-avg">88%</div>
+              <div class="stat-change up"><i data-lucide="arrow-up-right"></i> STAR Structure: 92%</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="stat-header">
+                <span>MCQ Accuracy</span>
+                <i data-lucide="check-square"></i>
+              </div>
+              <div class="stat-number" id="dash-mcq-avg">90%</div>
+              <div class="stat-change up"><i data-lucide="arrow-up-right"></i> 18 / 20 Correct</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="stat-header">
+                <span>Total Attempts</span>
+                <i data-lucide="history"></i>
+              </div>
+              <div class="stat-number" id="dash-total-attempts">14 Sessions</div>
+              <div class="stat-change up"><i data-lucide="clock"></i> 4.5 hrs total practice</div>
+            </div>
+          </div>
+
+          <!-- Performance Trends & Weakness Panel -->
+          <div class="grid-2 dashboard-trends-grid">
+            <div class="card compact-dashboard-card">
+              <div>
+                <div class="card-title">
+                  <span>Performance History Trend</span>
+                  <i data-lucide="trending-up" style="color:var(--accent-primary);"></i>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.25rem;">Scores logged across last 10 practice attempts</p>
+              </div>
+              <div class="history-chart-container">
+                <canvas id="historyChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card compact-dashboard-card">
+              <div>
+                <div class="card-title">
+                  <span>Recommended Focus Areas</span>
+                  <i data-lucide="target" style="color:var(--accent-amber);"></i>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.25rem;">AI detected skills needing improvement</p>
+                
+                <div class="weakness-list" id="weakness-container">
+                  <!-- Dynamically populated in JS -->
+                </div>
+              </div>
+
+              <div style="margin-top:0.75rem;padding-top:0.6rem;border-top:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.8rem;color:var(--text-secondary);">Suggested Module: <strong>Sentence Builds</strong></span>
+                <button class="btn btn-outline btn-sm" id="btn-quick-fix-cta" style="padding:0.35rem 0.85rem;font-size:0.8rem;">Practice Now</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 1: VERSANT TEST PRACTICE SUITE
+             ========================================== -->
+        <section id="versant-view" class="view-section">
+          <!-- PDF Resource & Quick Options Bar -->
+          <div class="pdf-resources-bar">
+            <div class="pdf-bar-title">
+              <i data-lucide="file-text" style="color:var(--accent-primary)"></i>
+              <div>
+                <strong>Official Versant Exam Guides & Resources</strong>
+                <span style="display:block;font-size:0.78rem;color:var(--text-muted)">Extracted directly from official Versant English Placement Test documentation</span>
+              </div>
+            </div>
+            <div class="pdf-bar-actions">
+              <a href="1732616676-versant-placement-test-guide.pdf" download class="btn btn-secondary btn-sm">
+                <i data-lucide="download"></i> Download Placement Guide (PDF)
+              </a>
+              <a href="Versant-English-Test-Description-Validation-Report.pdf" download class="btn btn-secondary btn-sm">
+                <i data-lucide="shield-check"></i> Download Validation Report (PDF)
+              </a>
+              <button class="btn btn-primary btn-sm" id="btn-open-pdf-guide-modal">
+                <i data-lucide="book-open-check"></i> View Exam Parts & Tips Guide
+              </button>
+            </div>
+          </div>
+
+          <!-- Versant Navigation Tabs Grid (Parts A - I) -->
+          <div class="versant-tabs-grid">
+            <button class="tab-btn active" data-versant-tab="readingAloud">
+              <span class="tab-part-badge">Part A</span>
+              <i data-lucide="book-open"></i> Reading Aloud
+            </button>
+            <button class="tab-btn" data-versant-tab="repeatSentences">
+              <span class="tab-part-badge">Part B</span>
+              <i data-lucide="repeat"></i> Repeat
+            </button>
+            <button class="tab-btn" data-versant-tab="sentenceBuilds">
+              <span class="tab-part-badge">Part C</span>
+              <i data-lucide="grid"></i> Sentence Builds
+            </button>
+            <button class="tab-btn" data-versant-tab="conversations">
+              <span class="tab-part-badge">Part D</span>
+              <i data-lucide="messages-square"></i> Conversations
+            </button>
+            <button class="tab-btn" data-versant-tab="typingTest">
+              <span class="tab-part-badge">Part E</span>
+              <i data-lucide="keyboard"></i> Typing Speed
+            </button>
+            <button class="tab-btn" data-versant-tab="sentenceCompletion">
+              <span class="tab-part-badge">Part F</span>
+              <i data-lucide="pen-tool"></i> Completion
+            </button>
+            <button class="tab-btn" data-versant-tab="dictation">
+              <span class="tab-part-badge">Part G</span>
+              <i data-lucide="headphones"></i> Dictation
+            </button>
+            <button class="tab-btn" data-versant-tab="passageReconstruction">
+              <span class="tab-part-badge">Part H</span>
+              <i data-lucide="file-diff"></i> Reconstruction
+            </button>
+            <button class="tab-btn" data-versant-tab="summaryOpinion">
+              <span class="tab-part-badge">Part I</span>
+              <i data-lucide="edit-3"></i> Summary & Opinion
+            </button>
+          </div>
+
+          <!-- Main Practice Workspace -->
+          <div class="practice-card">
+            <!-- Header Bar -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+              <div>
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem;">
+                  <span class="brand-tag" id="versant-part-badge-header">Part A</span>
+                  <h3 id="versant-item-title" style="font-size:1.3rem;font-weight:700;">Reading Aloud Practice</h3>
+                </div>
+                <p style="font-size:0.9rem;color:var(--text-secondary);" id="versant-item-instruction">Read the text aloud clearly within the allocated timeframe.</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.75rem;">
+                <span style="font-weight:700;font-size:0.9rem;color:var(--accent-amber);" id="versant-timer-display">⏱️ Time: 30s</span>
+                <button class="btn btn-secondary btn-sm" id="btn-next-versant-item">
+                  <span>Next Prompt</span> <i data-lucide="chevron-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Reading Aloud Target Text Container (Part A & Part H Initial) -->
+            <div id="versant-prompt-container">
+              <div class="reading-text-box" id="versant-target-text">
+                "Effective corporate communication relies on clear phrasing, prompt resolution of inquiries, and active listening."
+              </div>
+            </div>
+
+            <!-- Audio Player (For Part B, Part D, Part G Audio Prompts) -->
+            <div id="versant-audio-player-box" style="display:none;background-color:var(--bg-input);padding:1.25rem;border-radius:var(--radius-md);margin-bottom:1.5rem;text-align:center;">
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.75rem;" id="versant-audio-instructions">Click to listen to the target audio script:</p>
+              <button class="btn btn-primary" id="btn-play-versant-audio">
+                <i data-lucide="play"></i> Listen to Audio Prompt
+              </button>
+            </div>
+
+            <!-- Part C: Sentence Build Drag Container -->
+            <div id="versant-build-box" style="display:none;">
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.5rem;">Click or drag phrase chips in correct grammatical order:</p>
+              <div class="build-target-area" id="build-target-dropzone">
+                <span style="color:var(--text-muted);font-size:0.9rem;" id="dropzone-placeholder">Selected phrases will appear here...</span>
+              </div>
+              <div class="scrambled-words-container" id="scrambled-chips-wrapper">
+                <!-- Populated dynamically -->
+              </div>
+              <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+                <button class="btn btn-secondary btn-sm" id="btn-reset-build">Clear Order</button>
+                <button class="btn btn-primary btn-sm" id="btn-submit-build">Submit Sentence</button>
+              </div>
+            </div>
+
+            <!-- Part D: Conversations Box -->
+            <div id="versant-conversation-box" style="display:none;margin-bottom:1.5rem;">
+              <div style="background-color:var(--bg-input);padding:1.25rem;border-radius:var(--radius-md);margin-bottom:1rem;">
+                <span style="font-weight:700;font-size:0.8rem;color:var(--accent-primary);text-transform:uppercase;letter-spacing:0.05em;">Dialogue Context:</span>
+                <p id="conv-dialogue-text" style="font-size:0.95rem;margin-top:0.3rem;color:var(--text-secondary);"></p>
+              </div>
+              <div style="background-color:var(--accent-light);border:1px solid var(--accent-glow);padding:1rem 1.25rem;border-radius:var(--radius-md);margin-bottom:1rem;">
+                <span style="font-weight:700;font-size:0.85rem;color:var(--accent-primary);">Comprehension Question:</span>
+                <p id="conv-question-text" style="font-size:1.1rem;font-weight:700;margin-top:0.25rem;color:var(--text-primary);"></p>
+              </div>
+            </div>
+
+            <!-- Part E: Typing Speed & Baseline Container -->
+            <div id="versant-typing-box" style="display:none;margin-bottom:1.5rem;">
+              <div class="typing-stats-bar">
+                <div class="stat-pill"><span style="color:var(--text-muted);">WPM:</span> <strong id="typing-wpm-val" style="color:var(--accent-primary);">0</strong></div>
+                <div class="stat-pill"><span style="color:var(--text-muted);">Accuracy:</span> <strong id="typing-accuracy-val" style="color:var(--accent-emerald);">100%</strong></div>
+                <div class="stat-pill"><span style="color:var(--text-muted);">Characters:</span> <strong id="typing-chars-val">0</strong></div>
+              </div>
+              <div style="margin-top:1rem;">
+                <label class="form-label">Type the exact passage text below within 60 seconds:</label>
+                <textarea id="typing-input-area" class="form-input" rows="5" placeholder="Start typing here... Timer begins on first keystroke." style="font-family:var(--font-mono);font-size:1rem;line-height:1.6;"></textarea>
+              </div>
+            </div>
+
+            <!-- Part F: Sentence Completion Input -->
+            <div id="versant-completion-box" style="display:none;margin-bottom:1.5rem;">
+              <div style="margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+                <input type="text" id="input-sentence-completion" class="form-input" placeholder="Type single missing word..." style="max-width:320px;font-size:1.05rem;" autocomplete="off">
+                <button class="btn btn-primary" id="btn-submit-completion">
+                  <i data-lucide="check"></i> Submit Word
+                </button>
+              </div>
+            </div>
+
+            <!-- Part G: Dictation Input Box -->
+            <div id="versant-dictation-box" style="display:none;margin-bottom:1.5rem;">
+              <div style="margin-top:1rem;">
+                <label class="form-label">Type the exact sentence you heard (word-for-word with proper punctuation):</label>
+                <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:0.4rem;">
+                  <input type="text" id="input-dictation-text" class="form-input" placeholder="Type sentence here..." style="flex:1;font-size:1.05rem;" autocomplete="off">
+                  <button class="btn btn-primary" id="btn-submit-dictation">
+                    <i data-lucide="send"></i> Submit Dictation
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Part H: Passage Reconstruction Box -->
+            <div id="versant-reconstruction-box" style="display:none;margin-bottom:1.5rem;">
+              <div id="reconstruction-read-banner" style="background-color:var(--accent-light);border:1px solid var(--accent-glow);padding:0.75rem 1rem;border-radius:var(--radius-md);margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-weight:600;font-size:0.9rem;color:var(--accent-primary);" id="reconstruction-status-text">📖 Read the text carefully! It will disappear in <strong id="reconstruction-read-timer">30s</strong></span>
+              </div>
+              <div id="reconstruction-input-area-wrapper" style="display:none;">
+                <label class="form-label">Rewrite the passage in your own words with as many details as you remember:</label>
+                <textarea id="input-reconstruction-text" class="form-input" rows="5" placeholder="Type your reconstructed paragraph here..." style="font-size:1rem;line-height:1.6;margin-top:0.4rem;"></textarea>
+                <div style="margin-top:1rem;display:flex;justify-content:flex-end;">
+                  <button class="btn btn-primary" id="btn-submit-reconstruction">
+                    <i data-lucide="check-circle"></i> Submit Passage Reconstruction
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Part I: Summary & Opinion Dual Workspace -->
+            <div id="versant-summary-opinion-box" style="display:none;margin-bottom:1.5rem;">
+              <div class="grid-2" style="gap:1.5rem;margin-top:1rem;">
+                <div style="background-color:var(--bg-input);padding:1.25rem;border-radius:var(--radius-md);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                    <label class="form-label" style="margin:0;">1. Author's Opinion Summary</label>
+                    <span class="brand-tag" id="summary-word-count-tag">0 / 25-50 words</span>
+                  </div>
+                  <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem;">Write a concise summary of the author's main view in 25 to 50 words.</p>
+                  <textarea id="input-author-summary" class="form-input" rows="4" placeholder="Type author summary here..."></textarea>
+                </div>
+
+                <div style="background-color:var(--bg-input);padding:1.25rem;border-radius:var(--radius-md);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                    <label class="form-label" style="margin:0;">2. Personal Opinion & Rationale</label>
+                    <span class="brand-tag" id="opinion-word-count-tag">0 / 50+ words</span>
+                  </div>
+                  <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem;">Do you agree or disagree? Explain your reasoning in at least 50 words.</p>
+                  <textarea id="input-personal-opinion" class="form-input" rows="4" placeholder="Type personal opinion here..."></textarea>
+                </div>
+              </div>
+              <div style="margin-top:1.25rem;display:flex;justify-content:flex-end;">
+                <button class="btn btn-primary btn-lg" id="btn-submit-summary-opinion">
+                  <i data-lucide="send"></i> Submit Summary & Opinion Response
+                </button>
+              </div>
+            </div>
+
+            <!-- Audio Recorder & Real-time Visualizer (For Speech Parts) -->
+            <div class="audio-recorder-container" id="versant-recorder-box">
+              <canvas id="waveformCanvas" class="visualizer-canvas"></canvas>
+              
+              <div class="record-btn-group">
+                <button class="btn-record" id="btn-record-speech" title="Click to start recording voice response">
+                  <i data-lucide="mic"></i>
+                </button>
+              </div>
+              <span id="record-status-label" style="font-size:0.9rem;font-weight:600;color:var(--text-secondary);">Click microphone to begin speech evaluation</span>
+            </div>
+
+            <!-- Live Speech / Text Transcript Result -->
+            <div id="speech-transcript-box" style="margin-top:1.5rem;display:none;background-color:var(--bg-input);padding:1rem 1.25rem;border-radius:var(--radius-md);">
+              <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;" id="transcript-box-label">Detected Evaluation Response:</span>
+              <p id="speech-transcript-text" style="font-size:1rem;font-weight:600;margin-top:0.25rem;color:var(--text-primary);"></p>
+            </div>
+
+            <!-- Feedback Breakdown Grid -->
+            <div class="feedback-grid" id="versant-score-breakdown">
+              <div class="score-metric-box">
+                <div class="metric-name">Fluency / Speed</div>
+                <div class="metric-val" id="score-fluency">--</div>
+              </div>
+              <div class="score-metric-box">
+                <div class="metric-name">Pronunciation / Accuracy</div>
+                <div class="metric-val" id="score-pronunciation">--</div>
+              </div>
+              <div class="score-metric-box">
+                <div class="metric-name">Grammar & Syntax</div>
+                <div class="metric-val" id="score-grammar">--</div>
+              </div>
+              <div class="score-metric-box">
+                <div class="metric-name">Vocabulary & Retention</div>
+                <div class="metric-val" id="score-vocabulary">--</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 2: MOCK INTERVIEW SIMULATOR
+             ========================================== -->
+        <section id="interview-view" class="view-section">
+          <!-- Setup Screen -->
+          <div id="interview-setup-screen" class="interview-setup card">
+            <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:0.5rem;">AI Mock Interview Setup</h2>
+            <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Select your target job role and interview difficulty level to launch the interactive simulation.</p>
+
+            <h4 style="font-weight:700;margin-bottom:0.75rem;">1. Select Target Position</h4>
+            <div class="role-grid" id="role-select-grid">
+              <!-- Dynamically populated -->
+            </div>
+
+            <h4 style="font-weight:700;margin-bottom:0.75rem;margin-top:1.5rem;">2. Experience Level</h4>
+            <div style="display:flex;gap:1rem;" id="difficulty-select-group">
+              <button class="btn btn-secondary active" data-diff="junior" style="flex:1;">Junior / Associate</button>
+              <button class="btn btn-secondary" data-diff="mid" style="flex:1;">Mid-Level Professional</button>
+              <button class="btn btn-secondary" data-diff="senior" style="flex:1;">Senior Lead / Manager</button>
+            </div>
+
+            <div style="margin-top:2rem;display:flex;justify-content:flex-end;">
+              <button class="btn btn-primary btn-lg" id="btn-launch-interview">
+                <i data-lucide="video"></i> Launch Virtual Interview
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Interview Arena -->
+          <div id="interview-arena-screen" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+              <div>
+                <span class="brand-tag" id="arena-role-tag">Software Engineer</span>
+                <h3 style="font-size:1.3rem;font-weight:700;margin-top:0.25rem;" id="arena-q-counter">Question 1 of 3</h3>
+              </div>
+              <button class="btn btn-outline btn-sm" id="btn-exit-interview">
+                <i data-lucide="x"></i> End Interview
+              </button>
+            </div>
+
+            <div class="interview-arena">
+              <!-- AI Virtual Interviewer Window -->
+              <div class="interviewer-box">
+                <div class="avatar-ai-container" id="ai-avatar-circle">
+                  <i data-lucide="bot" style="width:60px;height:60px;color:var(--accent-cyan);"></i>
+                </div>
+                <h4 style="font-weight:700;margin-bottom:0.25rem;">AI Interviewer</h4>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem;">Senior Hiring Panelist</p>
+
+                <div class="question-speech-bubble" id="interview-question-text">
+                  "Describe a complex technical bug you encountered in production and how you used the STAR method to debug and resolve it."
+                </div>
+
+                <div style="margin-top:1rem;">
+                  <button class="btn btn-secondary btn-sm" id="btn-repeat-q-audio">
+                    <i data-lucide="volume-2"></i> Repeat Question
+                  </button>
+                </div>
+              </div>
+
+              <!-- Candidate Video & Audio Recording Box -->
+              <div class="candidate-box">
+                <div style="width:100%;position:relative;">
+                  <video id="webcamVideo" class="webcam-video" autoplay muted style="display:none;"></video>
+                  <div class="webcam-placeholder" id="webcamPlaceholder">
+                    <i data-lucide="camera-off" style="width:40px;height:40px;"></i>
+                    <span>Webcam Preview / Audio Simulation</span>
+                    <button class="btn btn-outline btn-sm" id="btn-enable-camera" style="margin-top:0.5rem;">
+                      Enable Camera
+                    </button>
+                  </div>
+                </div>
+
+                <div class="timer-ring" id="interview-timer">⏱️ 01:30</div>
+
+                <div style="display:flex;gap:1rem;margin-top:1.5rem;width:100%;">
+                  <button class="btn btn-primary" id="btn-submit-answer" style="flex:1;">
+                    <i data-lucide="check-circle"></i> Submit Answer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post Interview Scorecard -->
+          <div id="interview-scorecard-screen" style="display:none;" class="star-scorecard">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+              <div>
+                <h2 style="font-size:1.6rem;font-weight:800;">Post-Interview AI Scorecard</h2>
+                <p style="color:var(--text-secondary);">Comprehensive STAR method evaluation and candidate metrics</p>
+              </div>
+              <button class="btn btn-primary" id="btn-retake-interview">Retake Interview</button>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:2rem;">
+              <div class="stat-box" style="text-align:center;">
+                <span class="stat-header">Confidence Index</span>
+                <div class="stat-number" style="color:var(--accent-emerald);" id="scorecard-confidence">88%</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">High vocal clarity & posture</p>
+              </div>
+              <div class="stat-box" style="text-align:center;">
+                <span class="stat-header">STAR Method Rating</span>
+                <div class="stat-number" style="color:var(--accent-primary);" id="scorecard-star">Pass (4/4)</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Situation, Task, Action & Result</p>
+              </div>
+              <div class="stat-box" style="text-align:center;">
+                <span class="stat-header">Technical Tone</span>
+                <div class="stat-number" style="color:var(--accent-violet);" id="scorecard-tone">Professional</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Strong domain terminology</p>
+              </div>
+            </div>
+
+            <h4 style="font-weight:700;margin-bottom:1rem;">Structured AI Feedback & Recommendations</h4>
+            <div style="background-color:var(--bg-input);padding:1.5rem;border-radius:var(--radius-md);" id="scorecard-feedback-text">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 3: MCQ ASSESSMENT ENGINE
+             ========================================== -->
+        <section id="mcq-view" class="view-section">
+          <!-- Quiz Setup & Category Filter -->
+          <div id="mcq-setup-bar" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;flex:1;min-width:280px;flex-wrap:wrap;">
+              <select id="select-mcq-category-dropdown" class="form-input" style="max-width:320px;font-weight:700;">
+                <!-- Populated dynamically via JS -->
+              </select>
+              <div style="display:flex;gap:0.4rem;overflow-x:auto;padding-bottom:0.25rem;max-width:100%;" id="mcq-category-filters">
+                <!-- Category pills added via JS -->
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btn-restart-quiz">
+              <i data-lucide="rotate-ccw"></i> Restart Section Quiz
+            </button>
+          </div>
+
+          <!-- Main Quiz Card -->
+          <div class="card" id="mcq-quiz-card">
+            <!-- Quiz Header -->
+            <div class="quiz-header">
+              <span style="font-weight:700;color:var(--text-muted);font-size:0.9rem;" id="mcq-question-number">Question 1 of 10</span>
+              <div style="display:flex;align-items:center;gap:1rem;">
+                <button class="btn btn-secondary btn-sm" id="btn-flag-question">
+                  <i data-lucide="flag" id="flag-icon"></i> <span>Flag for Review</span>
+                </button>
+                <span style="font-family:var(--font-mono);font-weight:700;color:var(--accent-amber);" id="mcq-timer-display">⏱️ 09:45</span>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="quiz-progress-bar-bg">
+              <div class="quiz-progress-bar-fill" id="mcq-progress-fill"></div>
+            </div>
+
+            <!-- Question Body -->
+            <div class="question-text" id="mcq-question-text">
+              Select the sentence that demonstrates correct subject-verb agreement and formal business usage:
+            </div>
+
+            <!-- Options List -->
+            <div class="options-list" id="mcq-options-container">
+              <!-- Populated dynamically in JS -->
+            </div>
+
+            <!-- Immediate Explanation Box -->
+            <div class="explanation-box" id="mcq-explanation-box" style="display:none;">
+              <strong>Explanation:</strong>
+              <p id="mcq-explanation-text" style="margin-top:0.25rem;"></p>
+            </div>
+
+            <!-- Question Navigation Footer -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-color);">
+              <button class="btn btn-secondary" id="btn-prev-mcq">
+                <i data-lucide="chevron-left"></i> Previous
+              </button>
+              <button class="btn btn-primary" id="btn-next-mcq">
+                Next Question <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+
+            <!-- Question Number Navigation Grid -->
+            <div class="question-nav-grid" id="mcq-grid-nav">
+              <!-- Number buttons generated in JS -->
+            </div>
+          </div>
+
+          <!-- MCQ Summary Screen -->
+          <div id="mcq-results-screen" style="display:none;" class="card">
+            <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:0.5rem;">MCQ Quiz Results</h2>
+            <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Topic-wise score breakdown and accuracy analysis</p>
+
+            <div class="grid-3" style="margin-bottom:2rem;">
+              <div class="stat-box" style="text-align:center;">
+                <span class="stat-header">Final Score</span>
+                <div class="stat-number" style="color:var(--accent-emerald);" id="mcq-final-score">90%</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;" id="mcq-score-fraction">9 / 10 Correct</p>
+              </div>
+              <div class="stat-box" style="text-align:center;">
+                <span class="stat-header">Grammar & Listening</span>
+                <div class="stat-number" style="color:var(--accent-primary);" id="mcq-grammar-score">100%</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">4 / 4 Correct</p>
+              </div>
+              <div class="stat-box" style="text-align:center;">
+                <span class="stat-header">Technical & Aptitude</span>
+                <div class="stat-number" style="color:var(--accent-violet);" id="mcq-tech-score">83%</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">5 / 6 Correct</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:1rem;justify-content:flex-end;">
+              <button class="btn btn-secondary" id="btn-review-answers">Review Incorrect Answers</button>
+              <button class="btn btn-primary" id="btn-retake-mcq">Try Another Category</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 5: USER PROFILE VIEW
+             ========================================== -->
+        <section id="profile-view" class="view-section">
+          <!-- Profile Header Banner -->
+          <div class="card" style="margin-bottom:2rem;position:relative;overflow:hidden;">
+            <div style="height:120px;background:linear-gradient(135deg, var(--accent-primary), var(--accent-violet));border-radius:var(--radius-md) var(--radius-md) 0 0;margin:-1.5rem -1.5rem 1.5rem -1.5rem;"></div>
+            
+            <div style="display:flex;align-items:flex-end;gap:1.5rem;margin-top:-60px;padding:0 0.5rem 0.5rem 0.5rem;flex-wrap:wrap;">
+              <div class="avatar" id="profile-avatar-large" style="width:100px;height:100px;font-size:2.2rem;border:4px solid var(--bg-card);box-shadow:var(--card-shadow);">AT</div>
+              
+              <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                  <h2 style="font-size:1.6rem;font-weight:800;" id="profile-name-heading">Alex Taylor</h2>
+                  <span class="brand-tag" id="profile-role-tag">Software Engineer</span>
+                  <span style="font-size:0.8rem;color:var(--accent-emerald);font-weight:700;background:rgba(16,185,129,0.15);padding:2px 8px;border-radius:4px;">Verified Candidate</span>
+                </div>
+                <p style="font-size:0.9rem;color:var(--text-secondary);margin-top:0.2rem;" id="profile-email-sub">alex.taylor@example.com • Target Date: Oct 15, 2026</p>
+              </div>
+
+              <button class="btn btn-primary" id="btn-edit-profile-trigger">
+                <i data-lucide="edit-3"></i> Edit Profile
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Profile Details Form -->
+            <div class="card">
+              <div class="card-title">
+                <span>Candidate Profile Settings</span>
+                <i data-lucide="settings" style="color:var(--accent-primary);"></i>
+              </div>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem;">Manage your candidate information & assessment preferences</p>
+
+              <form id="profile-edit-form" style="display:flex;flex-direction:column;gap:1.25rem;">
+                <div>
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="input-profile-name" class="form-input" value="Alex Taylor" required>
+                </div>
+
+                <div>
+                  <label class="form-label">Email Address</label>
+                  <input type="email" id="input-profile-email" class="form-input" value="alex.taylor@example.com" required>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                  <div>
+                    <label class="form-label">Target Role</label>
+                    <select id="select-profile-role" class="form-input">
+                      <option value="Software Engineer">Software Engineer</option>
+                      <option value="HR Specialist">HR Specialist</option>
+                      <option value="Customer Support Lead">Customer Support Lead</option>
+                      <option value="Financial Analyst">Financial Analyst</option>
+                      <option value="Product Manager">Product Manager</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="form-label">Experience Tier</label>
+                    <select id="select-profile-level" class="form-input">
+                      <option value="Junior / Associate">Junior / Associate</option>
+                      <option value="Mid-Level Professional" selected>Mid-Level Professional</option>
+                      <option value="Senior Lead / Manager">Senior Lead / Manager</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="form-label">Target Corporate Assessment Date</label>
+                  <input type="date" id="input-profile-date" class="form-input" value="2026-10-15">
+                </div>
+
+                <div style="display:flex;gap:1rem;margin-top:0.5rem;">
+                  <button type="submit" class="btn btn-primary" style="flex:1;">
+                    <i data-lucide="save"></i> Save Profile Details
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Badges & Earned Certificates -->
+            <div style="display:flex;flex-direction:column;gap:1.5rem;">
+              <div class="card">
+                <div class="card-title">
+                  <span>Earned Achievements & Badges</span>
+                  <i data-lucide="award" style="color:var(--accent-amber);"></i>
+                </div>
+                <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Milestones unlocked through Versant & interview practice</p>
+
+                <div class="badge-grid" id="profile-badges-grid">
+                  <div class="badge-card">
+                    <div class="badge-icon" style="background:linear-gradient(135deg, #06b6d4, #3b82f6);"><i data-lucide="mic"></i></div>
+                    <div>
+                      <div class="badge-title">Versant Audio Pro</div>
+                      <div class="badge-desc">Scored 85+ on Versant Audio Practice</div>
+                    </div>
+                  </div>
+
+                  <div class="badge-card">
+                    <div class="badge-icon" style="background:linear-gradient(135deg, #8b5cf6, #ec4899);"><i data-lucide="video"></i></div>
+                    <div>
+                      <div class="badge-title">STAR Method Master</div>
+                      <div class="badge-desc">Completed 5 AI Mock Interviews</div>
+                    </div>
+                  </div>
+
+                  <div class="badge-card">
+                    <div class="badge-icon" style="background:linear-gradient(135deg, #10b981, #059669);"><i data-lucide="check-circle-2"></i></div>
+                    <div>
+                      <div class="badge-title">Grammar Virtuoso</div>
+                      <div class="badge-desc">100% Score on Grammar & Listening MCQ</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data Management -->
+              <div class="card">
+                <div class="card-title">
+                  <span>Account & Assessment History Data</span>
+                  <i data-lucide="database" style="color:var(--accent-cyan);"></i>
+                </div>
+                <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Export report or reset attempt history saved in LocalStorage</p>
+
+                <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" id="btn-export-data">
+                    <i data-lucide="download"></i> Export Progress JSON
+                  </button>
+                  <button class="btn btn-danger btn-sm" id="btn-reset-history">
+                    <i data-lucide="trash-2"></i> Clear Local History
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       AUTHENTICATION LOGIN PORTAL MODAL
+       ========================================== -->
+  <div class="modal-overlay" id="login-modal" style="display:none;">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-login-modal">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div class="brand-icon" style="margin:0 auto 0.75rem auto;">
+          <i data-lucide="mic"></i>
+        </div>
+        <h2 style="font-size:1.5rem;font-weight:800;">Candidate Portal Access</h2>
+        <p style="font-size:0.85rem;color:var(--text-secondary);">Sign in to sync your Versant practice scores & readiness stats</p>
+      </div>
+
+      <!-- Auth Tabs Switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="auth-tab-signin">Sign In</button>
+        <button class="auth-tab-btn" id="auth-tab-register">Register Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="form-signin" style="display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem;">
+        <div>
+          <label class="form-label">Email Address</label>
+          <input type="email" id="signin-email" class="form-input" placeholder="alex.taylor@example.com" required value="alex.taylor@example.com">
+        </div>
+
+        <div>
+          <label class="form-label">Password</label>
+          <input type="password" id="signin-password" class="form-input" placeholder="••••••••" required value="candidate123">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="margin-top:0.5rem;">
+          <i data-lucide="log-in"></i> Sign In to Portal
+        </button>
+
+        <div style="text-align:center;margin-top:0.75rem;">
+          <span style="font-size:0.85rem;color:var(--text-muted);">Quick Demo Access:</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-demo-login" style="margin-top:0.4rem;width:100%;">
+            Instant Demo Sign In (Alex Taylor)
+          </button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="form-register" style="display:none;flex-direction:column;gap:1rem;margin-top:1.25rem;">
+        <div>
+          <label class="form-label">Full Name</label>
+          <input type="text" id="register-name" class="form-input" placeholder="e.g. Jordan Smith" required>
+        </div>
+
+        <div>
+          <label class="form-label">Email Address</label>
+          <input type="email" id="register-email" class="form-input" placeholder="jordan.smith@company.com" required>
+        </div>
+
+        <div>
+          <label class="form-label">Target Job Role</label>
+          <select id="register-role" class="form-input">
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="HR Specialist">HR Specialist</option>
+            <option value="Customer Support Lead">Customer Support Lead</option>
+            <option value="Financial Analyst">Financial Analyst</option>
+            <option value="Product Manager">Product Manager</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label">Password</label>
+          <input type="password" id="register-password" class="form-input" placeholder="Create strong password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="margin-top:0.5rem;">
+          <i data-lucide="user-plus"></i> Create Candidate Account
+        </button>
+      </form>
+    </div>
+  <!-- ==========================================
+       VERSANT PDF EXAM GUIDE & QUICK TIPS MODAL
+       ========================================== -->
+  <div class="modal-overlay" id="pdf-guide-modal" style="display:none;">
+    <div class="modal-card modal-lg" style="max-width:760px;max-height:85vh;overflow-y:auto;">
+      <button class="modal-close" id="btn-close-pdf-guide-modal">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div style="margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;">
+        <div class="brand-icon" style="background:linear-gradient(135deg, var(--accent-primary), var(--accent-violet));">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div>
+          <h2 style="font-size:1.4rem;font-weight:800;">Official Versant Exam Guide & Quick Tips</h2>
+          <p style="font-size:0.85rem;color:var(--text-secondary);">Summary of test structure, time limits & expert tips extracted from official PDF documentation</p>
+        </div>
+      </div>
+
+      <div class="pdf-guide-parts-list" style="display:flex;flex-direction:column;gap:1.25rem;">
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part A: Read Aloud</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 30s per item</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Read 2 paragraphs aloud (60-70 words each). Speaks smoothly with natural rhythm rather than rushing.</p>
+          <div class="guide-tip-pill">💡 Tip: Focus on clear pronunciation, natural pauses, and sentence stress.</div>
+        </div>
+
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part B: Repeat Sentences</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 15s per item</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Listen to spoken sentences (3-15 words) and repeat verbatim with identical phrasing.</p>
+          <div class="guide-tip-pill">💡 Tip: Start speaking within 6 seconds of hearing the audio to avoid skipping.</div>
+        </div>
+
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part C: Sentence Builds</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 8s per item</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Listen to 3 scrambled phrases and rearrange them into a coherent, grammatically correct sentence.</p>
+          <div class="guide-tip-pill">💡 Tip: Identify the subject and main verb first before arranging prepositional phrases.</div>
+        </div>
+
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part D: Conversations</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 8s per item</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Listen to a 3-sentence dialogue between two speakers and answer a comprehension question using a short word or phrase.</p>
+          <div class="guide-tip-pill">💡 Tip: Answers should be brief and direct (e.g. "Room 405" or "7:30 AM").</div>
+        </div>
+
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part E: Typing Baseline</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 60s total</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Type a 90-100 word passage exactly as presented on screen within 60 seconds to establish baseline typing speed & accuracy.</p>
+          <div class="guide-tip-pill">💡 Tip: Maintain high accuracy — typing errors impact overall score calculation.</div>
+        </div>
+
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part F: Sentence Completion</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 25s per item</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Read an incomplete sentence and type ONE word that best completes the context.</p>
+          <div class="guide-tip-pill">💡 Tip: Pay attention to the grammatical part of speech required by surrounding words.</div>
+        </div>
+
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part G: Dictation</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 25s per item</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Listen to a spoken sentence (3-14 words) and type it word-for-word with exact spelling and punctuation.</p>
+          <div class="guide-tip-pill">💡 Tip: Capitalize the first letter and include end punctuation marks (period, question mark).</div>
+        </div>
+
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part H: Passage Reconstruction</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 30s read + 90s write</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Read a 45-65 word passage for 30 seconds. When the text disappears, rewrite the text in your own words with all details.</p>
+          <div class="guide-tip-pill">💡 Tip: Do NOT summarize; include as many specific facts and key details as remembered.</div>
+        </div>
+
+        <div class="guide-part-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span class="brand-tag">Part I: Summary & Opinion</span>
+            <span style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">⏱️ 18 minutes</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Read an opinion passage. Write a 25-50 word summary of the author's view, then write at least 50 words stating your own opinion.</p>
+          <div class="guide-tip-pill">💡 Tip: Respect word bounds strictly (25-50 words for summary, 50+ words for opinion).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       AI MAVA CHATBOT ASSISTANT WIDGET
+       ========================================== -->
+  <!-- Floating Trigger Button -->
+  <button class="mava-trigger-btn" id="btn-open-mava" title="Ask AI MAVA any doubts or questions">
+    <div class="mava-trigger-icon">
+      <i data-lucide="bot"></i>
+    </div>
+    <span class="mava-trigger-label">AI MAVA Assistant</span>
+    <span class="mava-status-pulse"></span>
+  </button>
+
+  <!-- AI MAVA Chat Drawer Container -->
+  <div class="mava-chat-window" id="mava-chat-window" style="display:none;">
+    <!-- Header -->
+    <div class="mava-header">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div class="mava-avatar">
+          <i data-lucide="bot"></i>
+        </div>
+        <div>
+          <h4 style="font-size:1.05rem;font-weight:800;margin:0;color:var(--text-primary);">AI MAVA Assistant</h4>
+          <span style="font-size:0.75rem;color:var(--accent-emerald);font-weight:600;display:flex;align-items:center;gap:0.3rem;">
+            <span style="width:6px;height:6px;background:var(--accent-emerald);border-radius:50%;"></span> Online • Versant AI Tutor
+          </span>
+        </div>
+      </div>
+      <div class="mava-header-actions" style="display:flex;align-items:center;gap:0.3rem;">
+        <button class="mava-action-btn" id="btn-mini-mava" title="Minimize / Mini size box">
+          <i data-lucide="minus"></i>
+        </button>
+        <button class="mava-action-btn" id="btn-close-mava" title="Close AI MAVA Chat">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips Bar -->
+    <div class="mava-chips-bar">
+      <button class="mava-chip" data-mava-prompt="How to improve my Versant fluency score?">🎤 Fluency Tips</button>
+      <button class="mava-chip" data-mava-prompt="Explain how Part H Passage Reconstruction works">📖 Part H Guide</button>
+      <button class="mava-chip" data-mava-prompt="What is the STAR method for AI mock interviews?">💼 STAR Interview</button>
+      <button class="mava-chip" data-mava-prompt="Give me subject-verb agreement rules for MCQs">📝 Grammar Rules</button>
+    </div>
+
+    <!-- Chat Messages Scroll Container -->
+    <div class="mava-messages-box" id="mava-messages-container">
+      <div class="mava-msg bot">
+        <div class="mava-msg-content">
+          👋 Hello! I am <strong>AI MAVA</strong>, your personal Versant & Corporate Assessment AI Tutor.
+          <br><br>
+          Ask me any doubts about <strong>Versant Parts A–I</strong>, <strong>speech fluency scoring</strong>, <strong>STAR interview techniques</strong>, or <strong>grammar rules</strong>!
+        </div>
+        <span class="mava-msg-time">Just now</span>
+      </div>
+    </div>
+
+    <!-- Input Footer -->
+    <form class="mava-input-footer" id="mava-chat-form">
+      <input type="text" id="mava-input-field" class="mava-input" placeholder="Type your doubt or prompt here..." autocomplete="off" required>
+      <button type="submit" class="mava-send-btn" id="btn-send-mava">
+        <i data-lucide="send"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Chart.js CDN for History Trend Chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Application JS Modules -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
